@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:open_md_reader/src/features/desktop_shell/presentation/desktop_shell_page.dart';
+import 'package:open_md_reader/src/features/markdown_reader/infrastructure/local_markdown_file_loader.dart';
 
 class OpenMdReaderApp extends StatelessWidget {
   const OpenMdReaderApp({super.key});
@@ -19,7 +20,9 @@ class OpenMdReaderApp extends StatelessWidget {
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF7F8F6),
       ),
-      home: const DesktopShellPage(),
+      home: const DesktopShellPage(
+        markdownDocumentLoader: LocalMarkdownFileLoader(),
+      ),
     );
   }
 }
