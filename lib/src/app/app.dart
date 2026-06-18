@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:open_md_reader/src/features/desktop_shell/presentation/desktop_shell_page.dart';
 import 'package:open_md_reader/src/features/markdown_reader/infrastructure/local_markdown_file_loader.dart';
+import 'package:open_md_reader/src/features/markdown_reader/presentation/webview_markdown_rendering_engine.dart';
 
 class OpenMdReaderApp extends StatelessWidget {
   const OpenMdReaderApp({super.key});
@@ -22,6 +23,7 @@ class OpenMdReaderApp extends StatelessWidget {
       ),
       home: const DesktopShellPage(
         markdownDocumentLoader: LocalMarkdownFileLoader(),
+        renderingEngine: WebViewMarkdownRenderingEngine(),
       ),
     );
   }

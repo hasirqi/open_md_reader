@@ -34,6 +34,8 @@ migrate_working_dir/
 /coverage/
 .flutter_appdata/
 .tools/
+tools/markdown_renderer/node_modules/
+.tmp/
 
 # Symbolication related
 app.*.symbols

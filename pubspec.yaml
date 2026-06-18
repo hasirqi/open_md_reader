@@ -35,9 +35,9 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   ffi: ^2.2.0
-  flutter_markdown: ^0.7.7+1
   path: ^1.9.1
   win32: ^5.15.0
+  webview_windows: ^0.4.0
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +60,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/markdown_renderer/renderer.css
+    - assets/markdown_renderer/renderer.bundle.js
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -12,6 +12,10 @@
 
 ## 2. Advanced Markdown Reading Engine
 
+- Research mainstream Markdown rendering engines and define the target architecture.
+- Introduce a rendering-engine abstraction.
+- Prototype WebView2-based rendering on Windows.
+- Render Mermaid diagrams as diagrams, not source blocks.
 - Improve typography and spacing for long-form reading.
 - Strengthen table rendering.
 - Improve fenced code block rendering.

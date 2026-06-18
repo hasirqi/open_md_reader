@@ -41,6 +41,19 @@ The intended split is:
 - `application/` for loading, parsing, and orchestration logic.
 - `presentation/` for Flutter widgets and reading UI.
 
+## Rendering Engine Direction
+
+OpenMD Reader uses a hybrid architecture for Markdown rendering:
+
+- Flutter owns the desktop shell, native file access, settings, and reader controls.
+- A rendering-engine interface owns Markdown-to-rendered-document conversion.
+- A WebView-based surface renders HTML/CSS/JavaScript output.
+- The Markdown pipeline should target GitHub Flavored Markdown compatibility, Mermaid diagrams, syntax highlighting, safe HTML sanitization, local image resolution, heading anchors, and document outline support.
+
+The earlier Flutter-native Markdown renderer has been removed. It was useful for validating the MVP, but it is not the product direction for a top-tier technical reader.
+
+See `docs/RENDERING_ENGINE_RESEARCH.md` for the research basis.
+
 ## Current Constraints
 
 - Windows desktop is the active target.
