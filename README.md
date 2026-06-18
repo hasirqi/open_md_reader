@@ -1,41 +1,62 @@
 # OpenMD Reader
 
-OpenMD Reader is an open-source Markdown reader focused on high-quality reading.
+OpenMD Reader is an open-source, reading-first Markdown viewer built with Flutter and WebView2.
+
+The project focuses on high-quality Markdown reading rather than editing, note-taking, accounts, sync, AI, or plugins.
+
+## Current Status
+
+OpenMD Reader is in the Windows PC MVP stage.
+
+Current capabilities:
+
+- Open local `.md` and `.markdown` files
+- Render Markdown in a WebView2-based reading surface
+- Support Mermaid diagrams
+- Support code highlighting
+- Provide a clean desktop reading shell
+- Preserve a local-first workflow
 
 ## Project Goal
 
-The goal of OpenMD Reader is to build a reading-first Markdown viewer with a strong Markdown rendering engine, polished desktop UX, and reliable local-file workflows.
+The goal is to build a polished Markdown reader with a strong reading engine for technical documents.
 
-This project is not trying to become a cloud notes app, account system, AI assistant, editor, or plugin marketplace. Its core value is excellent Markdown reading.
+OpenMD Reader prioritizes:
 
-## Current Stage
+- Accurate Markdown rendering
+- Comfortable long-form reading
+- Clear typography
+- Stable layout for tables, code blocks, diagrams, images, and links
+- Fast local file opening
+- A calm desktop reading experience
 
-Windows PC MVP.
-
-## Future Platforms
+## Platform Roadmap
 
 - macOS
 - Android
 - iOS
 
-## Core Philosophy
+Windows is the active target today. Mobile layout work is intentionally out of scope until the desktop reading experience is strong.
 
-OpenMD Reader is built around a reading-first Markdown rendering engine.
+## Rendering Engine
 
-The app should prioritize:
+OpenMD Reader uses a hybrid architecture:
 
-- Accurate Markdown rendering
-- Comfortable long-form reading
-- Clear typography
-- Stable layout for tables, code blocks, images, and links
-- Fast local file opening
-- A calm desktop reading experience
+- Flutter owns the desktop shell, file opening, navigation, and native app behavior.
+- WebView2 renders the Markdown reading surface.
+- The renderer is bundled locally and uses `markdown-it`, Mermaid, `highlight.js`, and DOMPurify.
 
-## How To Run
+See:
+
+- `docs/ARCHITECTURE.md`
+- `docs/RENDERING_ENGINE_RESEARCH.md`
+- `docs/RENDERING_BENCHMARK.md`
+
+## Running From Source
 
 Confirm the local Flutter desktop environment:
 
-```bash
+```powershell
 flutter doctor
 flutter config --enable-windows-desktop
 flutter devices
@@ -43,22 +64,55 @@ flutter devices
 
 Install dependencies:
 
-```bash
+```powershell
 flutter pub get
+```
+
+Build the local Markdown renderer bundle:
+
+```powershell
+cd tools/markdown_renderer
+npm ci
+npm run build
+cd ../..
 ```
 
 Run the Windows desktop app:
 
-```bash
+```powershell
 flutter run -d windows
 ```
 
 Run checks:
 
-```bash
+```powershell
 flutter analyze
 flutter test
 ```
+
+## Building a Windows Release
+
+```powershell
+flutter build windows --release
+```
+
+The built app will be in:
+
+```text
+build/windows/x64/runner/Release/
+```
+
+Distribute the entire `Release` folder as a zip. Do not distribute only `open_md_reader.exe`, because the app also needs its bundled DLLs and data files.
+
+## Contributing
+
+Contributions are welcome, especially focused improvements to Markdown rendering quality, Windows reading UX, documentation, and tests.
+
+Please read `CONTRIBUTING.md` before opening a pull request.
+
+## Security
+
+Please read `SECURITY.md` for vulnerability reporting guidance.
 
 ## License
 
